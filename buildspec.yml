@@ -1,0 +1,27 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "UC11 static website deployment starting"
+  pre_build:
+    commands:
+      - test -n "${BUCKET_NAME:-}" || (echo "BUCKET_NAME is not set" && exit 1)
+      - test -n "${DISTRIBUTION_ID:-}" || (echo "DISTRIBUTION_ID is not set" && exit 1)
+      - test -n "${DEPLOY_ENV:-}" || (echo "DEPLOY_ENV is not set" && exit 1)
+      - test -s site/index.html || (echo "site/index.html is missing or empty" && exit 1)
+      - grep -q "__ENVIRONMENT__" site/index.html || (echo "Environment placeholder missing from site/index.html" && exit 1)
+  build:
+    commands:
+      - echo "Deploying ${DEPLOY_ENV} to S3 bucket ${BUCKET_NAME}"
+      - sed -i "s/__ENVIRONMENT__/${DEPLOY_ENV}/g" site/index.html
+      - aws s3 sync site/ "s3://${BUCKET_NAME}" --delete --cache-control "public,max-age=300"
+      - echo "Invalidating CloudFront distribution ${DISTRIBUTION_ID}"
+      - aws cloudfront create-invalidation --distribution-id "${DISTRIBUTION_ID}" --paths "/*"
+      - echo "Deployment command completed successfully"
+
+artifacts:
+  base-directory: site
+  files:
+    - "**/*"
+  discard-paths: no

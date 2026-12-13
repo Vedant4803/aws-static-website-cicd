@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UC11 demonstration: secure static website deployed with AWS S3, CloudFront and Git-based CI/CD.">
+  <title>UC11 | AWS Static Website CI/CD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="shell">
+    <nav class="nav">
+      <a class="brand" href="#top" aria-label="UC11 home"><span class="brand-mark">U</span><span>UC11 <small>DEPLOYMENT LAB</small></span></a>
+      <span class="nav-status"><span class="pulse"></span> LIVE DELIVERY DEMO</span>
+    </nav>
+
+    <section class="hero" id="top">
+      <p class="eyebrow">STATIC WEBSITE · CLOUD DELIVERY · AUTOMATION</p>
+      <h1>Ship confidently.<br><span>Deploy continuously.</span></h1>
+      <p class="lead">A static website delivered globally through Amazon CloudFront, stored in private Amazon S3 buckets, and deployed automatically from GitHub.</p>
+      <div class="environment-card">
+        <div>
+          <span class="label">CURRENT ENVIRONMENT</span>
+          <div class="environment-name" id="environment">__ENVIRONMENT__</div>
+        </div>
+        <span class="environment-pill"><span class="pulse"></span> DEPLOYED</span>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Project components">
+      <article class="feature-card"><div class="icon">01</div><h2>Private storage</h2><p>Amazon S3 stores the site assets. Public access is blocked and CloudFront receives read access through Origin Access Control.</p><span class="service">AMAZON S3</span></article>
+      <article class="feature-card"><div class="icon">02</div><h2>Global delivery</h2><p>CloudFront serves the site over HTTPS, caches static assets near visitors and receives cache invalidations after deployment.</p><span class="service">AMAZON CLOUDFRONT</span></article>
+      <article class="feature-card"><div class="icon">03</div><h2>Automated release</h2><p>A Git push triggers CodePipeline and CodeBuild. Each branch deploys only to its matching environment.</p><span class="service">CODEPIPELINE + CODEBUILD</span></article>
+    </section>
+
+    <section class="flow-card">
+      <div class="flow-heading"><div><p class="eyebrow">DELIVERY WORKFLOW</p><h2>From commit to edge</h2></div><span class="flow-tag">GIT-DRIVEN CI/CD</span></div>
+      <div class="flow">
+        <div class="flow-step"><b>01</b><strong>GitHub</strong><small>Commit / push</small></div><span class="arrow">→</span>
+        <div class="flow-step"><b>02</b><strong>CodePipeline</strong><small>Source trigger</small></div><span class="arrow">→</span>
+        <div class="flow-step"><b>03</b><strong>CodeBuild</strong><small>Sync + invalidate</small></div><span class="arrow">→</span>
+        <div class="flow-step"><b>04</b><strong>S3 + CDN</strong><small>Serve website</small></div>
+      </div>
+    </section>
+
+    <footer><span>UC11 · STATIC WEBSITE CI/CD</span><span>Built with Terraform, Git and AWS</span><span id="year"></span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

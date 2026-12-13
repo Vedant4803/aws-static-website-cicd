@@ -1,0 +1,13 @@
+# Replace with the exact GitHub owner/repository. Keep the capitalization correct.
+github_full_repository = "YOUR_GITHUB_USERNAME/aws-static-website-cicd"
+
+# These are the default branches; create both branches in GitHub before applying Terraform.
+staging_branch    = "staging"
+production_branch = "main"
+
+# Default project settings. Mumbai is used because GitHub CodeConnections is not offered in Hyderabad.
+aws_region   = "ap-south-1"
+project_name = "uc11-static-cicd"
+
+# PriceClass_200 includes India and many global locations. PriceClass_100 is cheaper but excludes Asia.
+cloudfront_price_class = "PriceClass_200"
