@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="UC11 demonstration: secure static website deployed with AWS S3, CloudFront and Git-based CI/CD.">
-  <title>UC11 | AWS Static Website CI/CD</title>
+  <title>UC11 | AWS Static Website CI/CD Demo</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,40 +12,407 @@
   <div class="ambient ambient-two"></div>
   <main class="shell">
     <nav class="nav">
-      <a class="brand" href="#top" aria-label="UC11 home"><span class="brand-mark">U</span><span>UC11 <small>DEPLOYMENT LAB</small></span></a>
-      <span class="nav-status"><span class="pulse"></span> LIVE DELIVERY DEMO</span>
+      <a class="brand" href="#top" aria-label="UC11 home"><span class="brand-mark">U</span><span>UC11 <small>CI/CD DEMO</small></span></a>
+      <span class="nav-status"><span class="pulse"></span> LIVE DEPLOYMENT</span>
     </nav>
 
     <section class="hero" id="top">
-      <p class="eyebrow">STATIC WEBSITE · CLOUD DELIVERY · AUTOMATION</p>
-      <h1>Ship confidently with CI/CD.<br><span>Deploy continuously.</span></h1>
-      <p class="lead">A static website delivered globally through Amazon CloudFront, stored in private Amazon S3 buckets, and deployed automatically from GitHub.</p>
-      <div class="environment-card">
-        <div>
+      <p class="eyebrow">AWS · TERRAFORM · CI/CD · MULTI-ENVIRONMENT</p>
+      <h1>🚀 Live CI/CD Demo<br><span>Automated AWS Pipeline</span></h1>
+      <p class="lead">🎓 College Exam Demonstration - Watch this page update automatically through GitHub → CodePipeline → CodeBuild → S3 → CloudFront!</p>
+      
+      <div class="environment-banner">
+        <div class="env-info">
           <span class="label">CURRENT ENVIRONMENT</span>
           <div class="environment-name" id="environment">__ENVIRONMENT__</div>
         </div>
-        <span class="environment-pill"><span class="pulse"></span> DEPLOYED</span>
+        <div class="env-meta">
+          <div class="meta-item">
+            <span class="meta-icon">🌐</span>
+            <span class="meta-text">CloudFront CDN</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">🔒</span>
+            <span class="meta-text">HTTPS Secure</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-icon">✓</span>
+            <span class="meta-text">Deployed</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="grid" aria-label="Project components">
-      <article class="feature-card"><div class="icon">01</div><h2>Private storage</h2><p>Amazon S3 stores the site assets. Public access is blocked and CloudFront receives read access through Origin Access Control.</p><span class="service">AMAZON S3</span></article>
-      <article class="feature-card"><div class="icon">02</div><h2>Global delivery</h2><p>CloudFront serves the site over HTTPS, caches static assets near visitors and receives cache invalidations after deployment.</p><span class="service">AMAZON CLOUDFRONT</span></article>
-      <article class="feature-card"><div class="icon">03</div><h2>Automated release</h2><p>A Git push triggers CodePipeline and CodeBuild. Each branch deploys only to its matching environment.</p><span class="service">CODEPIPELINE + CODEBUILD</span></article>
-    </section>
+    <!-- Interactive Architecture Diagram -->
+    <section class="architecture-section">
+      <div class="section-header">
+        <p class="eyebrow">INTERACTIVE ARCHITECTURE</p>
+        <h2>CI/CD Pipeline Flow</h2>
+      </div>
+      <div class="arch-diagram">
+        <div class="arch-step" data-step="1">
+          <div class="arch-icon">📝</div>
+          <h3>Developer</h3>
+          <p>Push code to GitHub</p>
+          <div class="arch-details">
+            <span class="detail-label">Branch:</span>
+            <span class="detail-value" id="current-branch">staging/main</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        
+        <div class="arch-step" data-step="2">
+          <div class="arch-icon">🔗</div>
+          <h3>GitHub</h3>
+          <p>Source repository</p>
+          <div class="arch-details">
+            <span class="detail-label">Repo:</span>
+            <span class="detail-value">aws-static-website-cicd</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        
+        <div class="arch-step" data-step="3">
+          <div class="arch-icon">🔄</div>
+          <h3>CodePipeline</h3>
+          <p>Orchestration</p>
+          <div class="arch-details">
+            <span class="detail-label">Status:</span>
+            <span class="detail-value status-active">Active</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        
+        <div class="arch-step" data-step="4">
+          <div class="arch-icon">🔨</div>
+          <h3>CodeBuild</h3>
+          <p>Build & Deploy</p>
+          <div class="arch-details">
+            <span class="detail-label">Action:</span>
+            <span class="detail-value">S3 Sync</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        
+        <div class="arch-step" data-step="5">
+          <div class="arch-icon">📦</div>
+          <h3>S3 Bucket</h3>
+          <p>Private storage</p>
+          <div class="arch-details">
+            <span class="detail-label">Encryption:</span>
+            <span class="detail-value">AES-256</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        
+        <div class="arch-step" data-step="6">
+          <div class="arch-icon">🌐</div>
+          <h3>CloudFront</h3>
+          <p>Global CDN</p>
+          <div class="arch-details">
+            <span class="detail-label">Protocol:</span>
+            <span class="detail-value">HTTPS Only</span>
+          </div>
+        </div>
+      </div>
 
-    <section class="flow-card">
-      <div class="flow-heading"><div><p class="eyebrow">DELIVERY WORKFLOW</p><h2>From commit to edge</h2></div><span class="flow-tag">GIT-DRIVEN CI/CD</span></div>
-      <div class="flow">
-        <div class="flow-step"><b>01</b><strong>GitHub</strong><small>Commit / push</small></div><span class="arrow">→</span>
-        <div class="flow-step"><b>02</b><strong>CodePipeline</strong><small>Source trigger</small></div><span class="arrow">→</span>
-        <div class="flow-step"><b>03</b><strong>CodeBuild</strong><small>Sync + invalidate</small></div><span class="arrow">→</span>
-        <div class="flow-step"><b>04</b><strong>S3 + CDN</strong><small>Serve website</small></div>
+      <div class="arch-controls">
+        <button class="btn-demo" onclick="animateFlow()">▶ Animate Workflow</button>
+        <button class="btn-demo" onclick="resetAnimation()">↻ Reset</button>
       </div>
     </section>
 
-    <footer><span>UC11 · STATIC WEBSITE CI/CD</span><span>Built with Terraform, Git and AWS</span><span id="year"></span></footer>
+    <!-- Environment Comparison -->
+    <section class="comparison-section">
+      <div class="section-header">
+        <p class="eyebrow">MULTI-ENVIRONMENT SETUP</p>
+        <h2>Staging vs Production</h2>
+      </div>
+      <div class="env-grid">
+        <div class="env-card staging-env">
+          <div class="env-header">
+            <h3>🧪 Staging Environment</h3>
+            <span class="env-badge staging-badge">TESTING</span>
+          </div>
+          <div class="env-details">
+            <div class="detail-row">
+              <span class="detail-label">Purpose:</span>
+              <span>Test changes before production</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Branch:</span>
+              <span class="code-inline">staging</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">S3 Bucket:</span>
+              <span class="code-inline">...-staging</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">CloudFront:</span>
+              <span class="code-inline">d16rg9xcky2cfe</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">IAM Role:</span>
+              <span class="code-inline">staging-build-role</span>
+            </div>
+          </div>
+          <a href="https://d16rg9xcky2cfe.cloudfront.net" target="_blank" class="env-link">
+            🔗 View Staging Site
+          </a>
+        </div>
+
+        <div class="env-card production-env">
+          <div class="env-header">
+            <h3>🚀 Production Environment</h3>
+            <span class="env-badge production-badge">LIVE</span>
+          </div>
+          <div class="env-details">
+            <div class="detail-row">
+              <span class="detail-label">Purpose:</span>
+              <span>Serve live traffic to users</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Branch:</span>
+              <span class="code-inline">main</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">S3 Bucket:</span>
+              <span class="code-inline">...-prod</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">CloudFront:</span>
+              <span class="code-inline">d2t1o7rn5gvvjo</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">IAM Role:</span>
+              <span class="code-inline">production-build-role</span>
+            </div>
+          </div>
+          <a href="https://d2t1o7rn5gvvjo.cloudfront.net" target="_blank" class="env-link">
+            🔗 View Production Site
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWS Services Grid -->
+    <section class="services-section">
+      <div class="section-header">
+        <p class="eyebrow">AWS INFRASTRUCTURE</p>
+        <h2>Services Utilized</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-box" onclick="toggleService(this)">
+          <div class="service-icon">📦</div>
+          <h3>Amazon S3</h3>
+          <p class="service-desc">Private object storage</p>
+          <div class="service-expanded">
+            <ul>
+              <li>✓ AES-256 Encryption</li>
+              <li>✓ Versioning Enabled</li>
+              <li>✓ Public Access Blocked</li>
+              <li>✓ Lifecycle Policies</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-box" onclick="toggleService(this)">
+          <div class="service-icon">🌐</div>
+          <h3>CloudFront</h3>
+          <p class="service-desc">Global CDN</p>
+          <div class="service-expanded">
+            <ul>
+              <li>✓ HTTPS Only</li>
+              <li>✓ Origin Access Control</li>
+              <li>✓ Edge Caching</li>
+              <li>✓ TLS 1.2+ Minimum</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-box" onclick="toggleService(this)">
+          <div class="service-icon">🔄</div>
+          <h3>CodePipeline</h3>
+          <p class="service-desc">CI/CD orchestration</p>
+          <div class="service-expanded">
+            <ul>
+              <li>✓ Automatic Triggers</li>
+              <li>✓ Branch Detection</li>
+              <li>✓ Multi-Stage Pipeline</li>
+              <li>✓ GitHub Integration</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-box" onclick="toggleService(this)">
+          <div class="service-icon">🔨</div>
+          <h3>CodeBuild</h3>
+          <p class="service-desc">Automated builds</p>
+          <div class="service-expanded">
+            <ul>
+              <li>✓ Build Automation</li>
+              <li>✓ S3 Sync</li>
+              <li>✓ Cache Invalidation</li>
+              <li>✓ Build Logs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-box" onclick="toggleService(this)">
+          <div class="service-icon">🔐</div>
+          <h3>IAM</h3>
+          <p class="service-desc">Access control</p>
+          <div class="service-expanded">
+            <ul>
+              <li>✓ Least Privilege</li>
+              <li>✓ Role Separation</li>
+              <li>✓ Environment Isolation</li>
+              <li>✓ No Hardcoded Keys</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-box" onclick="toggleService(this)">
+          <div class="service-icon">📊</div>
+          <h3>CloudWatch</h3>
+          <p class="service-desc">Monitoring & logs</p>
+          <div class="service-expanded">
+            <ul>
+              <li>✓ Build Logs</li>
+              <li>✓ Failed Build Alarms</li>
+              <li>✓ Metrics Dashboard</li>
+              <li>✓ 14-day Retention</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-box" onclick="toggleService(this)">
+          <div class="service-icon">🏗️</div>
+          <h3>Terraform</h3>
+          <p class="service-desc">Infrastructure as Code</p>
+          <div class="service-expanded">
+            <ul>
+              <li>✓ 41 Resources</li>
+              <li>✓ Version Controlled</li>
+              <li>✓ Reproducible</li>
+              <li>✓ Validated</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-box" onclick="toggleService(this)">
+          <div class="service-icon">🔗</div>
+          <h3>CodeConnections</h3>
+          <p class="service-desc">GitHub integration</p>
+          <div class="service-expanded">
+            <ul>
+              <li>✓ OAuth Authentication</li>
+              <li>✓ No Access Tokens</li>
+              <li>✓ Automatic Triggers</li>
+              <li>✓ Secure Connection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Deployment Info -->
+    <section class="deployment-section">
+      <div class="section-header">
+        <p class="eyebrow">DEPLOYMENT INFORMATION</p>
+        <h2>Live System Status</h2>
+      </div>
+      <div class="deployment-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏗️</div>
+          <div class="stat-value">41</div>
+          <div class="stat-label">AWS Resources</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌍</div>
+          <div class="stat-value">2</div>
+          <div class="stat-label">Environments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-value">~2min</div>
+          <div class="stat-label">Deploy Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔒</div>
+          <div class="stat-value">100%</div>
+          <div class="stat-label">HTTPS Traffic</div>
+        </div>
+      </div>
+
+      <div class="info-panels">
+        <div class="info-panel">
+          <h3>🎯 Project Details</h3>
+          <div class="info-content">
+            <div class="info-row">
+              <span>AWS Account:</span>
+              <span class="code-inline">646982812863</span>
+            </div>
+            <div class="info-row">
+              <span>Region:</span>
+              <span class="code-inline">ap-south-1 (Mumbai)</span>
+            </div>
+            <div class="info-row">
+              <span>GitHub Repo:</span>
+              <span class="code-inline">Vedant4803/aws-static-website-cicd</span>
+            </div>
+            <div class="info-row">
+              <span>Deployment:</span>
+              <span class="code-inline" id="deploy-date">December 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>📋 Quick Commands</h3>
+          <div class="info-content">
+            <div class="command-item" onclick="copyCommand(this)">
+              <code>git push origin staging</code>
+              <span class="copy-icon">📋</span>
+            </div>
+            <div class="command-item" onclick="copyCommand(this)">
+              <code>git push origin main</code>
+              <span class="copy-icon">📋</span>
+            </div>
+            <div class="command-item" onclick="copyCommand(this)">
+              <code>terraform apply</code>
+              <span class="copy-icon">📋</span>
+            </div>
+            <div class="command-item" onclick="copyCommand(this)">
+              <code>terraform destroy</code>
+              <span class="copy-icon">📋</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Button -->
+    <section class="cta-section">
+      <div class="cta-card">
+        <h2>🎓 Ready for Demonstration?</h2>
+        <p>This project demonstrates enterprise-grade AWS infrastructure, CI/CD automation, and security best practices.</p>
+        <div class="cta-buttons">
+          <a href="https://github.com/Vedant4803/aws-static-website-cicd" target="_blank" class="btn-primary">
+            📂 View GitHub Repository
+          </a>
+          <a href="https://ap-south-1.console.aws.amazon.com/codesuite/codepipeline/pipelines" target="_blank" class="btn-secondary">
+            ☁️ Open AWS Console
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>UC11 · STATIC WEBSITE CI/CD · COLLEGE PROJECT</span>
+      <span>Built with Terraform, AWS & GitHub Actions</span>
+      <span id="year"></span>
+    </footer>
   </main>
   <script src="app.js"></script>
 </body>
