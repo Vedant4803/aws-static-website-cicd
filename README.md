@@ -1,8 +1,72 @@
 # UC11 — Static Website CI/CD with S3, CloudFront and Multi-Environment
 
-**Level:** Intermediate · **Estimated lab effort:** 12 hours · **IaC:** Terraform · **Source control:** Git/GitHub
+
+
+**🎉 Project Status:** ✅ **DEPLOYED AND LIVE!**
 
 This project implements the UC11 use case as a deployable AWS solution. It creates two isolated environments—**Staging** and **Production**—and deploys a static website to each environment automatically when its matching Git branch changes.
+
+## 🌐 Live Deployment
+
+**Staging Environment:**
+- 🔗 URL: https://d16rg9xcky2cfe.cloudfront.net
+- 📦 S3 Bucket: `uc11-static-cicd-646982812863-ap-south-1-staging`
+- 🔄 Pipeline: `uc11-static-cicd-staging-pipeline`
+- 🌿 Git Branch: `staging`
+
+**Production Environment:**
+- 🔗 URL: https://d2t1o7rn5gvvjo.cloudfront.net
+- 📦 S3 Bucket: `uc11-static-cicd-646982812863-ap-south-1-prod`
+- 🔄 Pipeline: `uc11-static-cicd-production-pipeline`
+- 🌿 Git Branch: `main`
+
+**AWS Account:** `646982812863` · **Region:** `ap-south-1` (Mumbai)
+
+---
+
+## 🚀 Quick Start (For Testing)
+
+**Want to see the CI/CD in action?**
+
+```bash
+# 1. Clone this repository
+git clone https://github.com/Vedant4803/aws-static-website-cicd.git
+cd aws-static-website-cicd
+
+# 2. Switch to staging branch
+git checkout staging
+
+# 3. Make a change to the website
+# Edit site/index.html with any text editor
+
+# 4. Commit and push
+git add site/index.html
+git commit -m "Test: Update website content"
+git push origin staging
+
+# 5. Watch the deployment
+# AWS Console → CodePipeline → uc11-static-cicd-staging-pipeline
+# Wait ~2 minutes, then check: https://d16rg9xcky2cfe.cloudfront.net
+```
+
+**The website will update automatically!** 🎉
+
+---
+
+---
+
+## ✅ Current Deployment Status
+
+**Infrastructure:** Fully deployed via Terraform  
+**Pipelines:** Both staging and production active  
+**GitHub Integration:** Connected and authorized  
+**Monitoring:** CloudWatch logs, alarms, and dashboard operational  
+**Security:** S3 private, CloudFront OAC enabled, HTTPS enforced  
+**Last Deployment:** December 2026  
+
+**All systems operational!** Both environments are serving live traffic.
+
+---
 
 ## What you will deliver
 
@@ -45,9 +109,10 @@ flowchart TD
 
 ### Branch-to-environment mapping
 
-| Git branch | Pipeline | S3 destination | CloudFront URL |
-|---|---|---|---|
-| `staging` | `uc11-static-cicd-staging-pipeline` | Staging bucket | Staging URL output by Terraform |
+| Git branch | Pipeline | S3 destination | CloudFront URL | Status |
+|---|---|---|---|---|
+| `staging` | `uc11-static-cicd-staging-pipeline` | `uc11-static-cicd-...-staging` | https://d16rg9xcky2cfe.cloudfront.net | ✅ LIVE |
+| `main` | `uc11-static-cicd-production-pipeline` | `uc11-static-cicd-...-prod` | https://d2t1o7rn5gvvjo.cloudfront.net | ✅ LIVE |
 | `main` | `uc11-static-cicd-production-pipeline` | Production bucket | Production URL output by Terraform |
 
 A staging push cannot deploy to the production bucket: the staging CodeBuild role is restricted to the staging bucket and staging distribution. Production has its own role and permissions.
