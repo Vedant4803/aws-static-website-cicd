@@ -1,0 +1,125 @@
+═══════════════════════════════════════════════════════════════════
+              🎓 EXAM DEMO CHEAT SHEET (PRINT THIS!)
+═══════════════════════════════════════════════════════════════════
+
+📋 PRE-DEMO SETUP:
+✓ Open: VS Code with site\index.html
+✓ Open: PowerShell at project directory
+✓ Test: aws sts get-caller-identity
+
+═══════════════════════════════════════════════════════════════════
+🎬 DEMO STEPS (5 MINUTES):
+═══════════════════════════════════════════════════════════════════
+
+1. SHOW CURRENT SITE (30 sec)
+   Start-Process "https://d16rg9xcky2cfe.cloudfront.net"
+   SAY: "This is current live staging website"
+
+2. EDIT CODE (1 min)
+   - Find line ~21 in index.html:
+     <h1>Live CI/CD Demo Hello<br><span>...
+   - Change to:
+     <h1>👨‍🏫 LIVE DEMO FOR PROF. [NAME]<br><span>Deployed at [TIME]
+   - Save: Ctrl+S
+   SAY: "Changing headline to include your name and time"
+
+3. RUN DEPLOY (30 sec)
+   .\deploy-staging.ps1
+   SAY: "Committing, pushing to GitHub, triggering AWS pipeline"
+
+4. WATCH LOGS (2 min)
+   - Choose option: 1
+   - Point out key lines:
+     ✓ "upload: site/index.html" - Files uploading to S3
+     ✓ "create-invalidation" - CloudFront cache clearing
+     ✓ "BUILD Success: true" - Deployment complete
+   SAY: "Live logs from AWS CodeBuild"
+
+5. SHOW RESULT (1 min)
+   - Switch to browser
+   - Press: Ctrl+Shift+R (hard refresh)
+   - Point to new headline
+   SAY: "From code to live website in 2 minutes!"
+
+═══════════════════════════════════════════════════════════════════
+🎤 WHAT TO SAY:
+═══════════════════════════════════════════════════════════════════
+
+INTRO:
+"I'll demonstrate live CI/CD. I'll make a code change, and AWS will
+automatically deploy it to a live website in under 2 minutes."
+
+DURING DEPLOY:
+"Committing to Git, pushing to GitHub, triggering AWS CodePipeline
+via CLI. Watch CodeBuild upload to S3 and invalidate CloudFront."
+
+CONCLUSION:
+"From code change to live website: 2 minutes, fully automated through
+AWS. 41 resources working together: S3, CloudFront, CodePipeline,
+CodeBuild, IAM, CloudWatch."
+
+═══════════════════════════════════════════════════════════════════
+🔥 QUICK VIVA ANSWERS:
+═══════════════════════════════════════════════════════════════════
+
+Q: Why two environments?
+A: Staging for testing. If code breaks, only staging affected.
+
+Q: Why CloudFront?
+A: Private S3 + Global CDN + HTTPS + DDoS protection
+
+Q: What if build fails?
+A: Pipeline stops. CloudWatch alarm. Production unaffected. Fix and redeploy.
+
+Q: Cost?
+A: ~$5-12/month. S3 $1, CloudFront $2, CodePipeline $2, CodeBuild free
+
+Q: Security?
+A: Private S3, OAC access, HTTPS, encryption, least-privilege IAM
+
+Q: Infrastructure as Code?
+A: Terraform defines all 41 resources. Repeatable, version-controlled
+
+═══════════════════════════════════════════════════════════════════
+🚨 IF SOMETHING BREAKS:
+═══════════════════════════════════════════════════════════════════
+
+Pipeline won't start:
+  aws codepipeline start-pipeline-execution \
+    --name uc11-static-cicd-staging-pipeline --region ap-south-1
+
+Website won't update:
+  "CloudFront invalidation takes 30-60 seconds"
+
+Complete failure:
+  - Show GitHub commits
+  - Show Terraform code
+  - Explain architecture verbally
+  - You still demonstrate knowledge!
+
+═══════════════════════════════════════════════════════════════════
+📊 SERVICES EXPLAINED:
+═══════════════════════════════════════════════════════════════════
+
+S3: Private storage with encryption & versioning
+CloudFront: Global CDN, HTTPS, 50+ edge locations
+CodePipeline: Orchestrates deployment workflow
+CodeBuild: Runs deployment commands
+IAM: Security, separate roles per environment
+CloudWatch: Logs, metrics, alarms
+Terraform: Infrastructure as Code (41 resources)
+
+═══════════════════════════════════════════════════════════════════
+🎯 KEY URLS:
+═══════════════════════════════════════════════════════════════════
+
+Staging:    https://d16rg9xcky2cfe.cloudfront.net
+Production: https://d2t1o7rn5gvvjo.cloudfront.net
+GitHub:     https://github.com/Vedant4803/aws-static-website-cicd
+Console:    https://ap-south-1.console.aws.amazon.com/codesuite
+Region:     ap-south-1 (Mumbai)
+Account:    646982812863
+
+═══════════════════════════════════════════════════════════════════
+✅ YOU'VE GOT THIS! BREATHE. SMILE. DEMONSTRATE CONFIDENTLY! 🍀
+═══════════════════════════════════════════════════════════════════
