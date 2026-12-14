@@ -9,8 +9,8 @@ resource "aws_cloudwatch_metric_alarm" "staging_failed_builds" {
   threshold           = 1
   comparison_operator = "GreaterThanOrEqualToThreshold"
   treat_missing_data  = "notBreaching"
-  dimensions = { ProjectName = aws_codebuild_project.staging.name }
-  tags = merge(local.common_tags, { Environment = "staging" })
+  dimensions          = { ProjectName = aws_codebuild_project.staging.name }
+  tags                = merge(local.common_tags, { Environment = "staging" })
 }
 
 resource "aws_cloudwatch_metric_alarm" "production_failed_builds" {
@@ -24,8 +24,8 @@ resource "aws_cloudwatch_metric_alarm" "production_failed_builds" {
   threshold           = 1
   comparison_operator = "GreaterThanOrEqualToThreshold"
   treat_missing_data  = "notBreaching"
-  dimensions = { ProjectName = aws_codebuild_project.production.name }
-  tags = merge(local.common_tags, { Environment = "production" })
+  dimensions          = { ProjectName = aws_codebuild_project.production.name }
+  tags                = merge(local.common_tags, { Environment = "production" })
 }
 
 resource "aws_cloudwatch_dashboard" "uc11" {

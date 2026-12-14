@@ -1,7 +1,7 @@
 data "aws_caller_identity" "current" {}
 
 locals {
-  bucket_base = "${var.project_name}-${data.aws_caller_identity.current.account_id}-${var.aws_region}"
+  bucket_base            = "${var.project_name}-${data.aws_caller_identity.current.account_id}-${var.aws_region}"
   staging_bucket_name    = "${local.bucket_base}-staging"
   production_bucket_name = "${local.bucket_base}-prod"
   artifact_bucket_name   = "${local.bucket_base}-artifacts"
@@ -186,7 +186,7 @@ resource "aws_cloudfront_distribution" "staging" {
     minimum_protocol_version       = "TLSv1.2_2021"
   }
 
-  tags = merge(local.common_tags, { Environment = "staging" })
+  tags       = merge(local.common_tags, { Environment = "staging" })
   depends_on = [aws_s3_bucket_ownership_controls.staging_site]
 }
 
@@ -221,16 +221,16 @@ resource "aws_cloudfront_distribution" "production" {
     minimum_protocol_version       = "TLSv1.2_2021"
   }
 
-  tags = merge(local.common_tags, { Environment = "production" })
+  tags       = merge(local.common_tags, { Environment = "production" })
   depends_on = [aws_s3_bucket_ownership_controls.production_site]
 }
 
 # CloudFront can read website objects; S3 itself remains private.
 data "aws_iam_policy_document" "staging_bucket_policy" {
   statement {
-    sid     = "AllowCloudFrontReadOnly"
-    effect  = "Allow"
-    actions = ["s3:GetObject"]
+    sid       = "AllowCloudFrontReadOnly"
+    effect    = "Allow"
+    actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.staging_site.arn}/*"]
     principals {
       type        = "Service"
@@ -251,9 +251,9 @@ resource "aws_s3_bucket_policy" "staging_site" {
 
 data "aws_iam_policy_document" "production_bucket_policy" {
   statement {
-    sid     = "AllowCloudFrontReadOnly"
-    effect  = "Allow"
-    actions = ["s3:GetObject"]
+    sid       = "AllowCloudFrontReadOnly"
+    effect    = "Allow"
+    actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.production_site.arn}/*"]
     principals {
       type        = "Service"

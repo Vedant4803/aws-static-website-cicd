@@ -51,7 +51,7 @@ resource "aws_codebuild_project" "staging" {
     }
   }
 
-  tags = merge(local.common_tags, { Environment = "staging" })
+  tags       = merge(local.common_tags, { Environment = "staging" })
   depends_on = [aws_iam_role_policy.staging_build]
 }
 
@@ -95,7 +95,7 @@ resource "aws_codebuild_project" "production" {
     }
   }
 
-  tags = merge(local.common_tags, { Environment = "production" })
+  tags       = merge(local.common_tags, { Environment = "production" })
   depends_on = [aws_iam_role_policy.production_build]
 }
 
@@ -143,7 +143,7 @@ resource "aws_codepipeline" "staging" {
     }
   }
 
-  tags = merge(local.common_tags, { Environment = "staging" })
+  tags       = merge(local.common_tags, { Environment = "staging" })
   depends_on = [aws_iam_role_policy.staging_pipeline, aws_s3_bucket_versioning.pipeline_artifacts]
 }
 
@@ -191,6 +191,6 @@ resource "aws_codepipeline" "production" {
     }
   }
 
-  tags = merge(local.common_tags, { Environment = "production" })
+  tags       = merge(local.common_tags, { Environment = "production" })
   depends_on = [aws_iam_role_policy.production_pipeline, aws_s3_bucket_versioning.pipeline_artifacts]
 }
